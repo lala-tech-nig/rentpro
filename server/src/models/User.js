@@ -92,7 +92,8 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.index({ role: 1, status: 1, 'location.state': 1 });
-userSchema.index({ role: 1, 'agentCoverage.states': 1, 'agentCoverage.cities': 1 });
+userSchema.index({ role: 1, 'agentCoverage.states': 1 });
+userSchema.index({ role: 1, 'agentCoverage.cities': 1 });
 
 userSchema.methods.toSafeJSON = function toSafeJSON() {
   return {
