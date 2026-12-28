@@ -1,0 +1,15 @@
+{
+  "name": "rentpro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RENTPRO full-stack real estate platform (Node.js + Express + MongoDB + Web Client)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm install --prefix server --omit=dev",
+    "start": "npm start --prefix server",
+    "dev": "npm run dev --prefix server",
+    "seed": "npm run seed --prefix server"
+  }
+}
