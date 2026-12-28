@@ -3,6 +3,7 @@
 # dependencies
 client/node_modules
 server/node_modules
+mobile/node_modules
 /node_modules
 /.pnp
 .pnp.*
@@ -27,6 +28,7 @@ server/out/
 # production
 client/build
 server/build
+mobile/build
 /build
 
 # misc
@@ -42,17 +44,21 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 client/.env*
 server/.env*
+mobile/.env*
 .env*
 
 # vercel
 client/.vercel
 server/.vercel
+mobile/.vercel
 .vercel
 
 # typescript
 client/*.tsbuildinfo
 server/*.tsbuildinfo
+mobile/*.tsbuildinfo
 *.tsbuildinfo
 client/next-env.d.ts
 server/next-env.d.ts
+mobile/next-env.d.ts
 next-env.d.ts

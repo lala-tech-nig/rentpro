@@ -167,11 +167,11 @@ router.post(
   })
 );
 
-// POST /api/auth/login (step 1: verify password & send email OTP)
+// POST /api/auth/login (step 1: verify password, portal access & send email OTP)
 router.post(
   '/login',
   asyncHandler(async (req, res) => {
-    const { email, password } = req.body;
+    const { email, password, portal } = req.body;
     if (!email || !password) {
       return res.status(400).json({ success: false, message: 'Email and password are required.' });
     }
@@ -195,6 +195,54 @@ router.post(
       return res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 
+    // Enforce dedicated portal access boundaries when portal is specified
+    if (portal) {
+      if (portal === 'user' && !['renter', 'buyer', 'landlord'].includes(user.role)) {
+        return res.status(403).json({
+          success: false,
+          code: 'WRONG_PORTAL',
+          message:
+            user.role === 'agent'
+              ? 'Verifying agents must sign in through the Agent Portal.'
+              : 'Staff and administrators must sign in through their dedicated department portal.',
+        });
+      }
+      if (portal === 'agent' && user.role !== 'agent') {
+        return res.status(403).json({
+          success: false,
+          code: 'WRONG_PORTAL',
+          message: 'This portal is strictly for registered Field Verifying Agents.',
+        });
+      }
+      if (portal === 'admin' && user.role !== 'admin' && !(user.role === 'staff' && user.department === 'executive')) {
+        return res.status(403).json({
+          success: false,
+          code: 'WRONG_PORTAL',
+          message: 'Access restricted to Super Admin and Executive leadership.',
+        });
+      }
+      if (portal === 'staff' && !['admin', 'staff'].includes(user.role)) {
+        return res.status(403).json({
+          success: false,
+          code: 'WRONG_PORTAL',
+          message: 'Access restricted to authorized RENTPRO staff.',
+        });
+      }
+      if (portal.startsWith('dept:')) {
+        const targetDept = portal.slice(5);
+        const allowed =
+          user.role === 'admin' ||
+          (user.role === 'staff' && (user.department === 'executive' || user.department === targetDept));
+        if (!allowed) {
+          return res.status(403).json({
+            success: false,
+            code: 'WRONG_PORTAL',
+            message: `Your account is not assigned to the ${targetDept.replace(/_/g, ' ')} department.`,
+          });
+        }
+      }
+    }
+
     const purpose = user.emailVerified ? 'login' : 'register';
     const otpMeta = await issueOtp(user, purpose);
 
@@ -204,6 +252,7 @@ router.post(
       otpRequired: true,
       purpose,
       email: user.email,
+      portal: portal || null,
       ...otpMeta,
     });
   })
