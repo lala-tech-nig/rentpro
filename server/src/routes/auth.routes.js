@@ -49,7 +49,14 @@ async function issueOtp(user, purpose) {
     expiresAt,
   });
 
-  await sendOtpEmail({ to: user.email, name: user.fullName, code, purpose });
+  try {
+    await sendOtpEmail({ to: user.email, name: user.fullName, code, purpose });
+  } catch (mailErr) {
+    console.error('[MAILER:ERROR] Failed to send OTP email:', mailErr.message);
+    const err = new Error(`Unable to send verification email (${mailErr.message}). Please check SMTP configuration.`);
+    err.status = 502;
+    throw err;
+  }
   return {
     expiresInMinutes: env.otpExpiresMinutes,
     ...(env.allowDevOtp ? { devOtp: code } : {}),
@@ -155,7 +162,14 @@ router.post(
       status: 'pending_verification',
     });
 
-    const otpMeta = await issueOtp(user, 'register');
+    let otpMeta;
+    try {
+      otpMeta = await issueOtp(user, 'register');
+    } catch (otpErr) {
+      // Roll back unverified user if OTP email dispatch failed so user can retry cleanly
+      await User.deleteOne({ _id: user._id, emailVerified: false }).catch(() => {});
+      throw otpErr;
+    }
     res.status(201).json({
       success: true,
       message: 'Account created! Enter the 6-digit OTP sent to your email to verify and continue.',

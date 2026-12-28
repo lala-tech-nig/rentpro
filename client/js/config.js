@@ -1,12 +1,14 @@
+const SERVER_URL = 'https://rentpro-xi8h.onrender.com';
+
 window.RENTPRO_CONFIG = {
   API_BASE:
     window.location.port === '5000' || window.location.protocol === 'https:'
       ? `${window.location.origin}/api`
-      : 'http://localhost:5000/api',
+      : `${SERVER_URL}/api`,
   FILE_BASE:
     window.location.port === '5000' || window.location.protocol === 'https:'
       ? window.location.origin
-      : 'http://localhost:5000',
+      : SERVER_URL,
 };
 
 /**

@@ -1,8 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
-// Replace with your machine LAN IP when testing on a physical phone, or your deployed HTTPS domain.
-const DEFAULT_HOST = Platform.OS === 'android' ? 'http://10.0.2.2:5000' : 'http://localhost:5000';
+const DEFAULT_HOST = 'https://rentpro-xi8h.onrender.com';
 export const API_HOST = DEFAULT_HOST;
 export const API_BASE = `${DEFAULT_HOST}/api`;
 
