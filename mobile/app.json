@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "RENTPRO",
+    "slug": "rentpro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.rentpro.mobile"
+    },
+    "android": {
+      "package": "app.rentpro.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#F97316"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RENTPRO needs photo access to upload property photos and verification evidence."
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RENTPRO — Smart Real Estate Discovery, Verification & Management</title>
+  <meta name="description" content="Modern verified real estate platform for renters, buyers, landlords, verifying agents, and property management at scale." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Persistent Top Header -->
+    <header id="navbar" class="navbar"></header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Global Footer -->
+    <footer id="footer" class="footer"></footer>
+  </div>
+
+  <!-- Slide-over Notifications Drawer -->
+  <aside id="notif-drawer" class="drawer" aria-hidden="true"></aside>
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+
+  <!-- Modal Portal -->
+  <div id="modal-root" class="modal-root hidden" aria-modal="true" role="dialog"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/adminViews.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
